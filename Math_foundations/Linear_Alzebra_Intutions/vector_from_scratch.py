@@ -17,6 +17,19 @@ class Vector:
         result = [self.components[i] + other.components[i] for i in range(self.dim)]
         return Vector(result)
 
+    def __sub__(self, other: Vector) -> Vector:
+        if self.dim != other.dim:
+            raise ValueError("The dimensions of vectors arent equal")
+
+        result = [self.components[i] - other.components[i] for i in range(self.dim)]
+        return Vector(result)
+
+    def dot_product(self, other: Vector) -> int | float:
+        if self.dim != other.dim:
+            raise ValueError("The dimensions of vectors arent equal")
+        result = sum([a * b for a, b in zip(self.components, other.components)])
+        return result
+
 
 if __name__ == "__main__":
     l1 = [1, 2, 3]
