@@ -28,7 +28,7 @@ class Vector:
         if self.dim != other.dim:
             raise ValueError("The dimensions of vectors arent equal")
 
-        result = [a*b for a, b in zip(self.components, other.components)]
+        result = [a * b for a, b in zip(self.components, other.components)]
         return Vector(result)
 
     def dot_product(self, *other: Vector) -> int | float:
@@ -38,6 +38,32 @@ class Vector:
                 raise ValueError("The dimensions of vectors arent equal")
             multiple *= vector
         return sum(multiple.components)
+
+    def magnitude(self):
+        return sum([i**2 for i in self.components]) ** 0.5
+
+    def normalize(self) -> Vector:
+        magnitude = self.magnitude()
+        result = [i / magnitude for i in self.components]
+        return Vector(result)
+
+    def cosine_similarity(self, *other: tuple[Vector]):
+        vectors = [self] + list(other)
+        similarity = []
+        n = len(vectors)
+        for i in range(len(vectors)):
+            # similar = []
+            for j in range(i + 1, len(vectors)):
+                product = vectors[i].dot_product(vectors[j])
+                magnitude_one = vectors[i].magnitude()
+                magnitude_two = vectors[j].magnitude()
+                similarity.append(product / (magnitude_one * magnitude_two))
+
+            # similarity.append(similar)
+        return similarity
+
+    def __repr__(self):
+        return f"Vector({self.components})"
 
 
 if __name__ == "__main__":
@@ -55,3 +81,6 @@ if __name__ == "__main__":
 
     dot_product = v1.dot_product(v2, v3)
     print(dot_product)
+    print(v1.normalize())
+    cosine_similarity = v1.cosine_similarity(v2, v3)
+    print(cosine_similarity)
