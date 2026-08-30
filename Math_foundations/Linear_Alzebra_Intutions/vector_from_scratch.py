@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+import math
 
 class Vector:
 
@@ -64,6 +64,11 @@ class Vector:
 
     def __repr__(self):
         return f"Vector({self.components})"
+
+    def get_angle(self, other):
+        cosine_Value = self.cosine_similarity(other)
+        angle  = math.degrees(math.acos(cosine_Value))
+        return angle
 
 
 if __name__ == "__main__":
