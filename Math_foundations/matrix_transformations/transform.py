@@ -31,7 +31,7 @@ def mat_vec_mul(matrix, vector):
 
 def mat_mul(a, b):
     return [
-        sum(a[row][col] * b[col][row] for col in range(len(a[row])))
+        [sum(a[row][k] * b[k][col] for k in range(len(b))) for col in range(len(b[0]))]
         for row in range(len(a))
     ]
 
@@ -40,3 +40,17 @@ if __name__ == "__main__":
     a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     b = a
     print(mat_mul(a, b))
+
+    R = rotation_2d(math.pi / 2)
+    S = scaling_2d(2, 0.5)
+
+    rotate_then_scale = mat_mul(S, R)
+    scale_then_rotate = mat_mul(R, S)
+
+    point = [1.0, 0.0]
+    result1 = mat_vec_mul(rotate_then_scale, point)
+    result2 = mat_vec_mul(scale_then_rotate, point)
+
+    print(f"Rotate 90 then scale: ({result1[0]:.2f}, {result1[1]:.2f})")
+    print(f"Scale then rotate 90: ({result2[0]:.2f}, {result2[1]:.2f})")
+    print(f"Same? {result1 == result2}")
